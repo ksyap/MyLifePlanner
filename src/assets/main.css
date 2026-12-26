@@ -1,0 +1,584 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-warm: var(--warm);
+  --color-warm-foreground: var(--warm-foreground);
+
+  --color-surface: var(--card);
+  --color-surface-subtle: var(--secondary);
+  --color-primary-soft: var(--accent-primary-soft);
+  --color-sage: var(--val-sage);
+  --color-slate: var(--val-slate);
+  --color-sand: var(--val-sand);
+  --color-terracotta: var(--val-terracotta);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Warm stationery paper & pine ink (from MyPlanner) */
+  --background: #FAF8F5;
+  --foreground: #1C1B19;
+  --card: #FFFFFF;
+  --card-foreground: #1C1B19;
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1B19;
+  --primary: #2E5E4E;
+  --primary-foreground: #FAF8F5;
+  --secondary: #F2EFE9;
+  --secondary-foreground: #2A2825;
+  --muted: #F3F0EA;
+  --muted-foreground: #6C675E;
+  --accent: #EAE5DC;
+  --accent-foreground: #1C1B19;
+  --destructive: #B8423A;
+  --destructive-foreground: #FAF8F5;
+  --border: #E6E1D7;
+  --input: #DED8CC;
+  --ring: #2E5E4E;
+  --sidebar: #F5F2EC;
+  --sidebar-foreground: #262421;
+  --sidebar-border: #E6E1D7;
+  --warm: #C27D38;
+  --warm-foreground: #FFFFFF;
+
+  /* Compatibility aliases mapped to MyPlanner tokens */
+  --bg-canvas: var(--background);
+  --bg-surface: var(--card);
+  --bg-subtle: var(--secondary);
+  --bg-muted: var(--accent);
+  --border-subtle: var(--border);
+  --border-strong: var(--input);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+  --accent-primary: var(--primary);
+  --accent-primary-fg: var(--primary-foreground);
+  --accent-primary-soft: color-mix(in srgb, var(--primary) 11%, transparent);
+
+  /* Core Value serene accents harmonised with Pine Ink */
+  --val-sage: #2E5E4E;
+  --val-sage-soft: rgba(46, 94, 78, 0.11);
+  --val-slate: #486882;
+  --val-slate-soft: rgba(72, 104, 130, 0.12);
+  --val-sand: #B07D3A;
+  --val-sand-soft: rgba(176, 125, 58, 0.13);
+  --val-terracotta: #AE624E;
+  --val-terracotta-soft: rgba(174, 98, 78, 0.12);
+  --val-moss: #5B6E47;
+  --val-moss-soft: rgba(91, 110, 71, 0.12);
+  --val-lavender: #6F6486;
+  --val-lavender-soft: rgba(111, 100, 134, 0.12);
+  --val-clay: #85665B;
+  --val-clay-soft: rgba(133, 102, 91, 0.12);
+  --val-mist: #4C7578;
+  --val-mist-soft: rgba(76, 117, 120, 0.12);
+
+  --shadow-soft: 0 1px 2px rgba(28, 27, 25, 0.03);
+  --shadow-card: 0 1px 2px rgba(28, 27, 25, 0.05);
+  --ring-focus: color-mix(in srgb, var(--ring) 45%, transparent);
+}
+
+.dark {
+  /* Deep obsidian charcoal & soft sage (from MyPlanner) */
+  --background: #121210;
+  --foreground: #F2EFE9;
+  --card: #1A1917;
+  --card-foreground: #F2EFE9;
+  --popover: #1D1C19;
+  --popover-foreground: #F2EFE9;
+  --primary: #6AB098;
+  --primary-foreground: #0F1714;
+  --secondary: #242320;
+  --secondary-foreground: #EAE6DE;
+  --muted: #21201D;
+  --muted-foreground: #9D978C;
+  --accent: #292723;
+  --accent-foreground: #F2EFE9;
+  --destructive: #E06C65;
+  --destructive-foreground: #1A1212;
+  --border: #2C2A26;
+  --input: #34312C;
+  --ring: #6AB098;
+  --sidebar: #161513;
+  --sidebar-foreground: #EAE6DE;
+  --sidebar-border: #282622;
+  --warm: #DDA05E;
+  --warm-foreground: #1A1612;
+
+  --bg-canvas: var(--background);
+  --bg-surface: var(--card);
+  --bg-subtle: var(--secondary);
+  --bg-muted: var(--accent);
+  --border-subtle: var(--border);
+  --border-strong: var(--input);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--secondary-foreground);
+  --text-muted: var(--muted-foreground);
+  --accent-primary: var(--primary);
+  --accent-primary-fg: var(--primary-foreground);
+  --accent-primary-soft: color-mix(in srgb, var(--primary) 15%, transparent);
+
+  --val-sage: #6AB098;
+  --val-sage-soft: rgba(106, 176, 152, 0.16);
+  --val-slate: #7FA3C0;
+  --val-slate-soft: rgba(127, 163, 192, 0.16);
+  --val-sand: #DDA05E;
+  --val-sand-soft: rgba(221, 160, 94, 0.16);
+  --val-terracotta: #D48C78;
+  --val-terracotta-soft: rgba(212, 140, 120, 0.16);
+  --val-moss: #95AD78;
+  --val-moss-soft: rgba(149, 173, 120, 0.16);
+  --val-lavender: #A79AC2;
+  --val-lavender-soft: rgba(167, 154, 194, 0.16);
+  --val-clay: #B9978A;
+  --val-clay-soft: rgba(185, 151, 138, 0.16);
+  --val-mist: #81ADB0;
+  --val-mist-soft: rgba(129, 173, 176, 0.16);
+
+  --shadow-soft: none;
+  --shadow-card: none;
+  --ring-focus: color-mix(in srgb, var(--ring) 45%, transparent);
+}
+
+/* "Cute (Pebble)" Theme — Stacked pebble oat-beige linen & espresso-charcoal tactile planner */
+html[data-theme="cute"] {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --radius: 1.125rem;
+
+  /* Light Pebble Tokens */
+  --background: #EDE8E2;
+  --foreground: #23201E;
+  --card: #FBF9F6;
+  --card-foreground: #23201E;
+  --popover: #FFFFFF;
+  --popover-foreground: #23201E;
+  --primary: #1E1C1A;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E5DFD7;
+  --secondary-foreground: #23201E;
+  --muted: #E5DFD7;
+  --muted-foreground: #7A726B;
+  --accent: #E2DBD3;
+  --accent-foreground: #23201E;
+  --border: #E2DBD3;
+  --input: #D6CFC7;
+  --ring: #1E1C1A;
+  --sidebar: #F4F0EB;
+  --sidebar-foreground: #23201E;
+  --sidebar-border: #E2DBD3;
+  --warm: #E89B72;
+  --warm-foreground: #23201E;
+
+  --accent-primary: #1E1C1A;
+  --accent-primary-fg: #FFFFFF;
+  --accent-primary-soft: rgba(30, 28, 26, 0.08);
+
+  /* Matte-Pastel Pebble Accents */
+  --val-sage: #8FBFA8;
+  --val-sage-soft: rgba(143, 191, 168, 0.24);
+  --val-slate: #E8A0A8;
+  --val-slate-soft: rgba(232, 160, 168, 0.25);
+  --val-sand: #E89B72;
+  --val-sand-soft: rgba(232, 155, 114, 0.24);
+  --val-terracotta: #C8BFB5;
+  --val-terracotta-soft: rgba(214, 207, 199, 0.45);
+  --val-moss: #98BFA0;
+  --val-moss-soft: rgba(152, 191, 160, 0.24);
+  --val-lavender: #C7BBE0;
+  --val-lavender-soft: rgba(199, 187, 224, 0.28);
+  --val-clay: #D8A48F;
+  --val-clay-soft: rgba(216, 164, 143, 0.26);
+  --val-mist: #9AC2C5;
+  --val-mist-soft: rgba(154, 194, 197, 0.26);
+
+  /* Crisp warm charcoal icons inside matte pastel squares */
+  --habit-check-fg: #23201E;
+  --habit-mvd-fg: #4A433D;
+
+  --shadow-soft: 0 2px 10px rgba(35, 32, 30, 0.045);
+  --shadow-card: 0 6px 20px rgba(35, 32, 30, 0.06);
+}
+
+/* Warm Espresso Dark Mode for Cute (Pebble) */
+html.dark[data-theme="cute"] {
+  --background: #171513;
+  --foreground: #F4EFEA;
+  --card: #211E1B;
+  --card-foreground: #F4EFEA;
+  --popover: #26221F;
+  --popover-foreground: #F4EFEA;
+  --primary: #F4EFEA;
+  --primary-foreground: #1E1C1A;
+  --secondary: #2D2925;
+  --secondary-foreground: #EDE8E2;
+  --muted: #292521;
+  --muted-foreground: #A69D95;
+  --accent: #342F2B;
+  --accent-foreground: #F4EFEA;
+  --border: #36312C;
+  --input: #453F39;
+  --ring: #E89B72;
+  --sidebar: #1B1917;
+  --sidebar-foreground: #EDE8E2;
+  --sidebar-border: #302B26;
+  --warm: #E89B72;
+  --warm-foreground: #1E1C1A;
+
+  --accent-primary: #F4EFEA;
+  --accent-primary-fg: #1E1C1A;
+  --accent-primary-soft: rgba(244, 239, 234, 0.12);
+
+  --val-sage: #8FBFA8;
+  --val-sage-soft: rgba(143, 191, 168, 0.2);
+  --val-slate: #E8A0A8;
+  --val-slate-soft: rgba(232, 160, 168, 0.2);
+  --val-sand: #E89B72;
+  --val-sand-soft: rgba(232, 155, 114, 0.2);
+  --val-terracotta: #D6CFC7;
+  --val-terracotta-soft: rgba(214, 207, 199, 0.18);
+
+  --habit-check-fg: #1E1C1A;
+  --habit-mvd-fg: #F4EFEA;
+
+  --shadow-soft: 0 2px 12px rgba(0, 0, 0, 0.24);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="cute"] h1,
+html[data-theme="cute"] h2,
+html[data-theme="cute"] h3,
+html[data-theme="cute"] .font-display,
+html[data-theme="cute"] .font-editorial {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Bigger comfortable base font in Cute (Pebble) */
+html[data-theme="cute"][data-text-size="normal"] {
+  font-size: 17px;
+}
+@media (min-width: 640px) {
+  html[data-theme="cute"][data-text-size="normal"] {
+    font-size: 18px;
+  }
+}
+
+html[data-theme="cute"][data-text-size="large"] {
+  font-size: 18px;
+}
+@media (min-width: 640px) {
+  html[data-theme="cute"][data-text-size="large"] {
+    font-size: 19px;
+  }
+}
+
+html[data-theme="cute"][data-text-size="xlarge"] {
+  font-size: 19px;
+}
+@media (min-width: 640px) {
+  html[data-theme="cute"][data-text-size="xlarge"] {
+    font-size: 20.5px;
+  }
+}
+
+/* Tactile pebble shapes: rounded-2xl cards, pill tabs/buttons, smooth hero */
+html[data-theme="cute"] .rounded-xl {
+  border-radius: 1.25rem;
+}
+
+html[data-theme="cute"] .rounded-lg {
+  border-radius: 999px;
+}
+
+html[data-theme="cute"] .bg-journal-dots {
+  background-image: none;
+}
+
+html[data-theme="cute"] .value-pill {
+  color: var(--foreground) !important;
+}
+
+/* Active sidebar pill in espresso-charcoal under Cute (Pebble) */
+html[data-theme="cute"] aside a.pebble-nav-active {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+}
+
+html[data-theme="cute"] aside a.pebble-nav-active svg {
+  color: var(--primary-foreground);
+}
+
+/* Subtle bouncy micro-interactions on habit check-offs & tabs */
+@keyframes cute-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  55% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+html[data-theme="cute"] .habit-cell-btn {
+  border-radius: 0.65rem;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, border-color 0.18s ease;
+}
+
+html[data-theme="cute"] .habit-cell-btn:active {
+  transform: scale(0.88);
+}
+
+html[data-theme="cute"] .habit-cell-btn[aria-pressed="true"] {
+  animation: cute-pop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-theme="cute"] [role="tab"] {
+  border-radius: 999px;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.18s ease, color 0.18s ease;
+}
+
+html[data-theme="cute"] [role="tablist"] {
+  border-radius: 999px;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-size: 17px;
+  }
+
+  @media (min-width: 640px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
+  html[data-text-size="normal"] {
+    font-size: 15.5px;
+  }
+  @media (min-width: 640px) {
+    html[data-text-size="normal"] {
+      font-size: 16px;
+    }
+  }
+
+  html[data-text-size="large"] {
+    font-size: 17px;
+  }
+  @media (min-width: 640px) {
+    html[data-text-size="large"] {
+      font-size: 18px;
+    }
+  }
+
+  html[data-text-size="xlarge"] {
+    font-size: 18.5px;
+  }
+  @media (min-width: 640px) {
+    html[data-text-size="xlarge"] {
+      font-size: 20px;
+    }
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+
+  body {
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  .font-display,
+  .font-editorial {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+.zen-canvas {
+  background-color: var(--background);
+}
+
+.zen-card {
+  background-color: var(--card);
+  color: var(--card-foreground);
+  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-journal-dots {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--foreground) 9%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--input);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* Calm editorial Markdown preview typography */
+.zen-prose {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--foreground);
+}
+.zen-prose h1,
+.zen-prose h2,
+.zen-prose h3 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-top: 1.1em;
+  margin-bottom: 0.4em;
+  line-height: 1.25;
+}
+.zen-prose h1 {
+  font-size: 1.45rem;
+}
+.zen-prose h2 {
+  font-size: 1.25rem;
+}
+.zen-prose h3 {
+  font-size: 1.05rem;
+}
+.zen-prose p {
+  margin-bottom: 0.75em;
+  color: var(--foreground);
+}
+.zen-prose ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75em;
+}
+.zen-prose ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 0.75em;
+}
+.zen-prose blockquote {
+  border-left: 2px solid color-mix(in srgb, var(--primary) 55%, transparent);
+  padding-left: 0.9rem;
+  font-style: italic;
+  color: var(--muted-foreground);
+  margin: 0.75em 0;
+}
+.zen-prose code {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.85em;
+  background: var(--muted);
+  padding: 0.1rem 0.35rem;
+  border-radius: 0.3rem;
+}
+.zen-prose strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+@media print {
+  :root,
+  .dark {
+    --background: #FFFFFF;
+    --foreground: #111111;
+    --card: #FFFFFF;
+    --card-foreground: #111111;
+    --border: #D4D4D4;
+    --muted: #F5F5F5;
+    --muted-foreground: #525252;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full-width {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+}
