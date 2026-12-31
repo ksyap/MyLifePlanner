@@ -52,6 +52,7 @@ const dashboardWidgetsSchema = z.object({
   showSchedule: z.boolean(),
   showHabits: z.boolean(),
   showPomodoro: z.boolean().default(true),
+  showCurrentlyReading: z.boolean().default(true),
   showGoalsSummary: z.boolean(),
   showFinanceSummary: z.boolean(),
 })
@@ -281,6 +282,24 @@ const financeBudgetSchema = z.object({
   limitSen: z.number().int(),
 })
 
+const bookSchema = z.object({
+  id: z.string().min(1),
+  title: z.string(),
+  author: z.string(),
+  status: z.enum(['reading', 'want_to_read', 'finished', 'paused']),
+  format: z.enum(['physical', 'ebook', 'audiobook']).optional(),
+  coverUrl: z.string().max(250_000).optional(),
+  currentPage: z.number().int().min(0).optional(),
+  totalPages: z.number().int().min(0).optional(),
+  rating: z.number().int().min(1).max(5).optional(),
+  startedAt: isoDateSchema.optional(),
+  finishedAt: isoDateSchema.optional(),
+  notes: z.string().optional(),
+  valueId: z.string().optional(),
+  createdAt: isoDateSchema,
+  updatedAt: z.string(),
+})
+
 export const plannerSnapshotSchema = z.object({
   schemaVersion: z.number().int().min(1),
   exportedAt: z.string().optional(),
@@ -303,6 +322,7 @@ export const plannerSnapshotSchema = z.object({
   publicHolidays: z.array(publicHolidaySchema),
   transactions: z.array(financeTransactionSchema),
   budgets: z.array(financeBudgetSchema),
+  books: z.array(bookSchema).default([]),
 })
 
 export type ValidatedPlannerSnapshot = z.infer<typeof plannerSnapshotSchema>

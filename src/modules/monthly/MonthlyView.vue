@@ -179,7 +179,7 @@ function getValueScore(valueId: string): number {
                 Monthly Focus (3–5)
               </h2>
               <p class="text-xs text-[var(--text-muted)]">
-                Link to your 2027 Goals where helpful.
+                Link to your Goals where helpful.
               </p>
             </div>
             <UiButton
@@ -320,7 +320,7 @@ function getValueScore(valueId: string): number {
             <UiInput v-model="newFocusTitle" placeholder="What do you want to focus on this month?" required />
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <UiSelect v-model="newFocusGoalId">
-                <option value="">Linked 2027 Goal (optional)</option>
+                <option value="">Linked Goal (optional)</option>
                 <option v-for="g in goalsStore.goals" :key="g.id" :value="g.id">
                   {{ g.title }}
                 </option>

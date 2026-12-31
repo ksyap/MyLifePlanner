@@ -11,6 +11,7 @@ import {
   ListTodo,
   Compass,
   BookOpen,
+  Library,
   Calendar,
   Wallet,
   Settings,
@@ -41,6 +42,7 @@ const appStore = useAppStore()
 const authStore = useAuthStore()
 const sidebarCollapsed = ref(false)
 const mobileMenuOpen = ref(false)
+const activeYear = computed(() => appStore.currentToday.slice(0, 4))
 
 async function handleSignOut() {
   await flushCloudSave()
@@ -85,6 +87,7 @@ const navGroups: NavGroup[] = [
     title: 'Life',
     items: [
       { to: '/journal', label: 'Journal & Reflection', shortLabel: 'Journal', icon: BookOpen },
+      { to: '/books', label: 'Books & Reading', shortLabel: 'Books', icon: Library },
       { to: '/calendar', label: 'Calendar', shortLabel: 'Calendar', icon: Calendar },
       { to: '/finance', label: 'Finance Tracker', shortLabel: 'Finance', icon: Wallet },
     ],
@@ -150,14 +153,14 @@ function isActive(path: string) {
           <span
             class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-semibold tracking-tight tabular-nums shadow-xs"
           >
-            27
+            {{ activeYear.slice(2) }}
           </span>
           <div v-if="!sidebarCollapsed" class="min-w-0 leading-tight">
             <p class="font-editorial text-base font-semibold tracking-tight text-foreground truncate">
               Life Planner
             </p>
             <p class="text-[11px] text-muted-foreground tracking-wide tabular-nums">
-              MYT · 2027
+              MYT · {{ activeYear }}
             </p>
           </div>
         </RouterLink>

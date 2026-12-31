@@ -94,6 +94,10 @@ function migrateAndSanitize(raw: unknown): PlannerDataSnapshot | null {
           typeof incomingWidgets.showPomodoro === 'boolean'
             ? incomingWidgets.showPomodoro
             : seed.settings.dashboardWidgets.showPomodoro,
+        showCurrentlyReading:
+          typeof incomingWidgets.showCurrentlyReading === 'boolean'
+            ? incomingWidgets.showCurrentlyReading
+            : seed.settings.dashboardWidgets.showCurrentlyReading,
         showGoalsSummary:
           typeof incomingWidgets.showGoalsSummary === 'boolean'
             ? incomingWidgets.showGoalsSummary
@@ -152,6 +156,9 @@ function migrateAndSanitize(raw: unknown): PlannerDataSnapshot | null {
     budgets: Array.isArray(raw.budgets)
       ? deepClone(raw.budgets as PlannerDataSnapshot['budgets'])
       : seed.budgets,
+    books: Array.isArray(raw.books)
+      ? deepClone(raw.books as NonNullable<PlannerDataSnapshot['books']>)
+      : [],
   }
 
   return merged

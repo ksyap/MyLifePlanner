@@ -14,6 +14,7 @@ import { useMonthlyStore } from '@/modules/monthly/monthlyStore'
 import { useJournalStore } from '@/modules/journal/journalStore'
 import { useCalendarStore } from '@/modules/calendar/calendarStore'
 import { useFinanceStore } from '@/modules/finance/financeStore'
+import { useBooksStore } from '@/modules/books/booksStore'
 
 export type CloudSyncState = 'idle' | 'loading' | 'saving' | 'saved' | 'error'
 
@@ -41,6 +42,7 @@ function collectSnapshot(): PlannerDataSnapshot {
   const journalStore = useJournalStore()
   const calendarStore = useCalendarStore()
   const financeStore = useFinanceStore()
+  const booksStore = useBooksStore()
 
   return {
     schemaVersion: CURRENT_SCHEMA_VERSION,
@@ -63,6 +65,7 @@ function collectSnapshot(): PlannerDataSnapshot {
     publicHolidays: calendarStore.publicHolidays,
     transactions: financeStore.transactions,
     budgets: financeStore.budgets,
+    books: booksStore.books,
   }
 }
 
@@ -100,6 +103,7 @@ function hydrateAllStores(snapshot: PlannerDataSnapshot) {
       transactions: snapshot.transactions,
       budgets: snapshot.budgets,
     })
+    useBooksStore().hydrate(snapshot.books ?? [])
   } finally {
     isHydrating = false
   }
@@ -185,6 +189,7 @@ function attachStoreSubscriptions() {
     useJournalStore(),
     useCalendarStore(),
     useFinanceStore(),
+    useBooksStore(),
   ]
 
   for (const store of stores) {

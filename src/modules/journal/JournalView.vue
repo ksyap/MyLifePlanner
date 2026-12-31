@@ -399,7 +399,7 @@ async function handleDelete() {
       <UiEmptyState
         v-else
         :icon="BookOpen"
-        title="Begin your 2027 journal"
+        title="Begin your journal"
         description="Write freely about retirement mornings, family dinners, or quiet lessons."
       >
         <template #action>

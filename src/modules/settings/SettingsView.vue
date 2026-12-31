@@ -138,7 +138,7 @@ function handleExportJson() {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url
-  link.download = `my-2027-life-planner-backup-${appStore.currentToday}.json`
+  link.download = `my-life-planner-backup-${appStore.currentToday}.json`
   document.body.appendChild(link)
   link.click()
   link.remove()

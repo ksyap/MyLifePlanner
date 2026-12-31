@@ -33,12 +33,23 @@ const appStore = useAppStore()
 const { showToast } = useToast()
 const { confirm } = useConfirm()
 
+const activeYear = computed(() => Number(appStore.currentToday.slice(0, 4)))
+const filterYear = ref('')
 const filterValueId = ref('')
 const filterStatus = ref<'' | GoalStatus>('')
 const expandedIds = ref<Set<string>>(new Set(goalsStore.goals.map((g) => g.id)))
 
+const yearOptions = computed(() => {
+  const set = new Set<number>([activeYear.value, activeYear.value + 1])
+  for (const g of goalsStore.goals) {
+    if (g.year) set.add(g.year)
+  }
+  return Array.from(set).sort((a, b) => a - b)
+})
+
 const filteredGoals = computed(() =>
   goalsStore.goals.filter((g) => {
+    if (filterYear.value && String(g.year) !== filterYear.value) return false
     if (filterValueId.value && g.valueId !== filterValueId.value) return false
     if (filterStatus.value && g.status !== filterStatus.value) return false
     return true
@@ -80,6 +91,7 @@ const goalDialogOpen = ref(false)
 const editingGoalId = ref<string | null>(null)
 const formTitle = ref('')
 const formDesc = ref('')
+const formYear = ref<number>(new Date().getFullYear())
 const formValueId = ref('')
 const formStatus = ref<GoalStatus>('active')
 
@@ -87,6 +99,7 @@ function openAddGoal() {
   editingGoalId.value = null
   formTitle.value = ''
   formDesc.value = ''
+  formYear.value = filterYear.value ? Number(filterYear.value) : activeYear.value
   formValueId.value = valuesStore.activeValues[0]?.id ?? ''
   formStatus.value = 'active'
   goalDialogOpen.value = true
@@ -96,6 +109,7 @@ function openEditGoal(goal: Goal) {
   editingGoalId.value = goal.id
   formTitle.value = goal.title
   formDesc.value = goal.description
+  formYear.value = goal.year
   formValueId.value = goal.valueId ?? ''
   formStatus.value = goal.status
   goalDialogOpen.value = true
@@ -103,11 +117,13 @@ function openEditGoal(goal: Goal) {
 
 function saveGoal() {
   if (!formTitle.value.trim()) return
+  const parsedYear = Math.max(2020, Math.min(2100, Number(formYear.value) || activeYear.value))
   if (editingGoalId.value) {
     goalsStore.updateGoal(editingGoalId.value, {
       title: formTitle.value,
       description: formDesc.value,
-      valueId: formValueId.value || undefined,
+      year: parsedYear,
+      valueId: formValueId.value,
       status: formStatus.value,
     })
     showToast('Goal updated')
@@ -117,11 +133,11 @@ function saveGoal() {
       description: formDesc.value,
       valueId: formValueId.value || undefined,
       status: formStatus.value,
-      year: 2027,
+      year: parsedYear,
       createdAt: appStore.currentToday,
     })
     expandedIds.value.add(created.id)
-    showToast('2027 Goal created')
+    showToast(`${parsedYear} Goal created`)
   }
   goalDialogOpen.value = false
 }
@@ -187,24 +203,31 @@ function saveEditMilestone(goalId: string, milestoneId: string) {
     <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div>
         <div class="text-xs font-medium uppercase tracking-[0.1em] text-[var(--accent-primary)]">
-          Direction · 2027 Annual & Quarterly
+          Direction · Annual &amp; Quarterly
         </div>
         <h1 class="mt-1 font-display text-3xl font-normal text-[var(--text-primary)]">
-          Goals & Milestones
+          Goals &amp; Milestones
         </h1>
         <p class="mt-1 text-sm text-[var(--text-muted)]">
-          Gentle direction across 2027, broken into seasonal Q1–Q4 checkpoints.
+          Gentle annual direction broken into seasonal Q1–Q4 checkpoints.
         </p>
       </div>
 
       <UiButton @click="openAddGoal">
         <Plus class="h-4 w-4" />
-        <span>New 2027 Goal</span>
+        <span>New Goal</span>
       </UiButton>
     </header>
 
     <!-- Filters -->
     <div class="flex flex-wrap items-center gap-3">
+      <UiSelect v-model="filterYear" class="w-36">
+        <option value="">All Years</option>
+        <option v-for="yr in yearOptions" :key="yr" :value="String(yr)">
+          {{ yr }}
+        </option>
+      </UiSelect>
+
       <UiSelect v-model="filterValueId" class="w-48">
         <option value="">All Core Values</option>
         <option v-for="v in valuesStore.activeValues" :key="v.id" :value="v.id">
@@ -220,10 +243,10 @@ function saveEditMilestone(goalId: string, milestoneId: string) {
       </UiSelect>
 
       <button
-        v-if="filterValueId || filterStatus"
+        v-if="filterYear || filterValueId || filterStatus"
         type="button"
         class="text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] underline cursor-pointer"
-        @click="filterValueId = ''; filterStatus = ''"
+        @click="filterYear = ''; filterValueId = ''; filterStatus = ''"
       >
         Clear filters
       </button>
@@ -240,6 +263,11 @@ function saveEditMilestone(goalId: string, milestoneId: string) {
                 title="Goal priority order"
               >
                 #{{ getGoalRank(goal.id) }}
+              </span>
+              <span
+                class="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-xs font-medium tabular-nums text-[var(--text-secondary)]"
+              >
+                {{ goal.year }}
               </span>
               <ValueDot v-if="goal.valueId" :value-id="goal.valueId" show-label pill />
               <span
@@ -466,12 +494,12 @@ function saveEditMilestone(goalId: string, milestoneId: string) {
       v-else
       :icon="Target"
       title="No matching goals"
-      description="Create a calm 2027 intention or clear your current filters."
+      description="Create a calm annual intention or clear your current filters."
     >
       <template #action>
         <UiButton @click="openAddGoal">
           <Plus class="h-4 w-4" />
-          <span>New 2027 Goal</span>
+          <span>New Goal</span>
         </UiButton>
       </template>
     </UiEmptyState>
@@ -479,23 +507,31 @@ function saveEditMilestone(goalId: string, milestoneId: string) {
     <!-- Goal Dialog -->
     <UiDialog
       :open="goalDialogOpen"
-      :title="editingGoalId ? 'Edit 2027 Goal' : 'New 2027 Goal'"
+      :title="editingGoalId ? 'Edit Goal' : 'New Goal'"
       subtitle="Keep annual goals spacious, meaningful, and tied to your Core Values."
       @close="goalDialogOpen = false"
     >
       <form id="goal-form" class="space-y-4" @submit.prevent="saveGoal">
-        <div>
-          <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
-            Goal Title
-          </label>
-          <UiInput v-model="formTitle" placeholder="e.g., Build Sustainable Strength & Longevity" required />
+        <div class="grid grid-cols-1 sm:grid-cols-[1fr_110px] gap-3">
+          <div>
+            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+              Goal Title
+            </label>
+            <UiInput v-model="formTitle" placeholder="e.g., Build Sustainable Strength & Longevity" required />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
+              Year
+            </label>
+            <UiInput v-model.number="formYear" type="number" min="2020" max="2100" required />
+          </div>
         </div>
 
         <div>
           <label class="block text-xs font-medium text-[var(--text-secondary)] mb-1.5">
             Description
           </label>
-          <UiTextarea v-model="formDesc" :rows="3" placeholder="Why does this matter for your 2027 chapter?" />
+          <UiTextarea v-model="formDesc" :rows="3" placeholder="Why does this matter for this chapter?" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

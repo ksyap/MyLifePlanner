@@ -253,6 +253,28 @@ export interface FinanceBudget {
   limitSen: number
 }
 
+export type BookStatus = 'reading' | 'want_to_read' | 'finished' | 'paused'
+export type BookFormat = 'physical' | 'ebook' | 'audiobook'
+
+export interface Book {
+  id: string
+  title: string
+  author: string
+  status: BookStatus
+  format?: BookFormat
+  /** External image URL or compressed data:image/... thumbnail */
+  coverUrl?: string
+  currentPage?: number
+  totalPages?: number
+  rating?: number // 1..5
+  startedAt?: ISODate
+  finishedAt?: ISODate
+  notes?: string
+  valueId?: string
+  createdAt: ISODate
+  updatedAt: string
+}
+
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type StyleTheme = 'clean' | 'cute'
 export type TextSizePreference = 'normal' | 'large' | 'xlarge'
@@ -262,6 +284,7 @@ export interface DashboardWidgetSettings {
   showSchedule: boolean
   showHabits: boolean
   showPomodoro: boolean
+  showCurrentlyReading: boolean
   showGoalsSummary: boolean
   showFinanceSummary: boolean
 }
@@ -301,4 +324,5 @@ export interface PlannerDataSnapshot {
   publicHolidays: PublicHoliday[]
   transactions: FinanceTransaction[]
   budgets: FinanceBudget[]
+  books?: Book[]
 }

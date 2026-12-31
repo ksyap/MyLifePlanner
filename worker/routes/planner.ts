@@ -62,6 +62,7 @@ plannerRoutes.get('/snapshot', async (c) => {
     holidayRows,
     transactionRows,
     budgetRows,
+    bookRows,
   ] = await Promise.all([
     db.select().from(schema.coreValues).where(eq(schema.coreValues.userId, user.id)).orderBy(asc(schema.coreValues.sortOrder)),
     db.select().from(schema.goals).where(eq(schema.goals.userId, user.id)).orderBy(asc(schema.goals.sortOrder)),
@@ -82,6 +83,7 @@ plannerRoutes.get('/snapshot', async (c) => {
     db.select().from(schema.publicHolidays).where(eq(schema.publicHolidays.userId, user.id)),
     db.select().from(schema.financeTransactions).where(eq(schema.financeTransactions.userId, user.id)),
     db.select().from(schema.financeBudgets).where(eq(schema.financeBudgets.userId, user.id)),
+    db.select().from(schema.books).where(eq(schema.books.userId, user.id)),
   ])
 
   const milestonesByGoal = new Map<string, ValidatedPlannerSnapshot['goals'][number]['milestones']>()
@@ -294,6 +296,23 @@ plannerRoutes.get('/snapshot', async (c) => {
       category: b.category,
       limitSen: b.limitSen,
     })),
+    books: bookRows.map((bk) => ({
+      id: bk.id,
+      title: bk.title,
+      author: bk.author,
+      status: bk.status,
+      format: bk.format ?? undefined,
+      coverUrl: bk.coverUrl ?? undefined,
+      currentPage: bk.currentPage ?? undefined,
+      totalPages: bk.totalPages ?? undefined,
+      rating: bk.rating ?? undefined,
+      startedAt: bk.startedAt ?? undefined,
+      finishedAt: bk.finishedAt ?? undefined,
+      notes: bk.notes ?? undefined,
+      valueId: bk.valueId ?? undefined,
+      createdAt: bk.createdAt,
+      updatedAt: bk.updatedAt,
+    })),
   }
 
   return c.json({
@@ -361,6 +380,7 @@ plannerRoutes.put('/snapshot', async (c) => {
     db.delete(schema.publicHolidays).where(eq(schema.publicHolidays.userId, user.id)),
     db.delete(schema.financeTransactions).where(eq(schema.financeTransactions.userId, user.id)),
     db.delete(schema.financeBudgets).where(eq(schema.financeBudgets.userId, user.id)),
+    db.delete(schema.books).where(eq(schema.books.userId, user.id)),
   ]
 
   // Chunk inserts safely under D1's 100-bound-parameter-per-query limit
@@ -687,6 +707,31 @@ plannerRoutes.put('/snapshot', async (c) => {
           userId: user.id,
           category: b.category,
           limitSen: b.limitSen,
+        }))
+      )
+    )
+  }
+
+  for (const batch of chunk(data.books, 5)) {
+    statements.push(
+      db.insert(schema.books).values(
+        batch.map((bk) => ({
+          id: bk.id,
+          userId: user.id,
+          title: bk.title,
+          author: bk.author,
+          status: bk.status,
+          format: bk.format ?? null,
+          coverUrl: bk.coverUrl ?? null,
+          currentPage: bk.currentPage ?? null,
+          totalPages: bk.totalPages ?? null,
+          rating: bk.rating ?? null,
+          startedAt: bk.startedAt ?? null,
+          finishedAt: bk.finishedAt ?? null,
+          notes: bk.notes ?? null,
+          valueId: bk.valueId ?? null,
+          createdAt: bk.createdAt,
+          updatedAt: bk.updatedAt,
         }))
       )
     )

@@ -307,3 +307,24 @@ export const financeBudgets = sqliteTable(
   },
   (table) => [primaryKey({ columns: [table.userId, table.category] })]
 )
+
+export const books = sqliteTable('books', {
+  id: text('id').primaryKey(),
+  userId: text('user_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  title: text('title').notNull(),
+  author: text('author').notNull().default(''),
+  status: text('status').notNull(),
+  format: text('format'),
+  coverUrl: text('cover_url'),
+  currentPage: integer('current_page'),
+  totalPages: integer('total_pages'),
+  rating: integer('rating'),
+  startedAt: text('started_at'),
+  finishedAt: text('finished_at'),
+  notes: text('notes'),
+  valueId: text('value_id'),
+  createdAt: text('created_at').notNull(),
+  updatedAt: text('updated_at').notNull(),
+})

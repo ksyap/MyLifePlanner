@@ -30,6 +30,7 @@ import WeeklyStripNav from '@/modules/today/components/WeeklyStripNav.vue'
 import PebbleStackIllustration from '@/modules/today/components/PebbleStackIllustration.vue'
 import TodayFocusCard from '@/modules/today/components/TodayFocusCard.vue'
 import PomodoroCard from '@/modules/today/components/PomodoroCard.vue'
+import CurrentlyReadingCard from '@/modules/today/components/CurrentlyReadingCard.vue'
 import DailyHabitsCard from '@/modules/today/components/DailyHabitsCard.vue'
 import EveningCheckInCard from '@/modules/today/components/EveningCheckInCard.vue'
 import DailySchedulePanel from '@/modules/today/components/DailySchedulePanel.vue'
@@ -115,9 +116,10 @@ const pebbleDailyStats = computed(() => {
 
 const widgetItems: { key: keyof typeof appStore.settings.dashboardWidgets; label: string }[] = [
   { key: 'showPomodoro', label: 'Pomodoro Focus' },
+  { key: 'showCurrentlyReading', label: 'Currently Reading' },
   { key: 'showHabits', label: 'Today’s Habits · Weekly Grid' },
   { key: 'showSchedule', label: 'Gentle Schedule' },
-  { key: 'showGoalsSummary', label: '2027 Direction Glance' },
+  { key: 'showGoalsSummary', label: 'Direction Glance' },
   { key: 'showFinanceSummary', label: 'Monthly Finance Glance' },
 ]
 </script>
@@ -224,7 +226,7 @@ const widgetItems: { key: keyof typeof appStore.settings.dashboardWidgets; label
         <p class="text-xs font-medium uppercase tracking-wider text-muted-foreground">
           Today Modules Visibility
         </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
           <button
             v-for="item in widgetItems"
             :key="item.key"
@@ -303,13 +305,15 @@ const widgetItems: { key: keyof typeof appStore.settings.dashboardWidgets; label
 
         <PomodoroCard v-if="widgets.showPomodoro" />
 
+        <CurrentlyReadingCard v-if="widgets.showCurrentlyReading" />
+
         <!-- Optional Quiet Goals Glance -->
         <UiCard v-if="widgets.showGoalsSummary">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="flex items-center gap-2">
               <Target class="h-4 w-4 text-[var(--accent-primary)]" />
               <h3 class="font-display text-base font-medium text-[var(--text-primary)]">
-                2027 Direction Glance
+                Direction Glance
               </h3>
             </div>
             <RouterLink

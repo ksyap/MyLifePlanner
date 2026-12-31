@@ -25,6 +25,7 @@ const SEED_DATA: PlannerDataSnapshot = {
       showSchedule: true,
       showHabits: true,
       showPomodoro: true,
+      showCurrentlyReading: true,
       showGoalsSummary: true,
       showFinanceSummary: false,
     },

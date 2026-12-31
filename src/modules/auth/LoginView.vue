@@ -87,7 +87,7 @@ async function handleSubmit() {
           Personal Sanctuary · Cloud Synced
         </div>
         <h1 class="font-display text-3xl font-normal text-foreground">
-          My 2027 Life Planner
+          My Life Planner
         </h1>
         <p class="text-sm text-muted-foreground">
           {{

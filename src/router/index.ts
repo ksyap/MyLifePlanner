@@ -82,6 +82,12 @@ const router = createRouter({
       meta: { title: 'Finance Tracker' },
     },
     {
+      path: '/books',
+      name: 'books',
+      component: () => import('@/modules/books/BooksView.vue'),
+      meta: { title: 'Books & Reading' },
+    },
+    {
       path: '/settings',
       name: 'settings',
       component: () => import('@/modules/settings/SettingsView.vue'),
@@ -120,7 +126,7 @@ router.beforeEach(async (to) => {
 
 router.afterEach((to) => {
   const pageTitle = to.meta?.title as string | undefined
-  document.title = pageTitle ? `${pageTitle} · My 2027 Life Planner` : 'My 2027 Life Planner'
+  document.title = pageTitle ? `${pageTitle} · My Life Planner` : 'My Life Planner'
 })
 
 export default router

@@ -167,7 +167,7 @@ async function handleDeleteEvent() {
 
 // Holidays Manager Dialog
 const holidaysDialogOpen = ref(false)
-const newHolDate = ref('2027-01-01')
+const newHolDate = ref(`${appStore.currentToday.slice(0, 4)}-01-01`)
 const newHolName = ref('')
 const newHolRegion = ref('National')
 
@@ -192,13 +192,13 @@ const sortedHolidays = computed(() =>
     <header class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
         <div class="text-xs font-medium uppercase tracking-[0.1em] text-[var(--accent-primary)]">
-          Life · Malaysia 2027 Calendar
+          Life · Malaysia Calendar
         </div>
         <h1 class="mt-1 font-display text-3xl font-normal text-[var(--text-primary)]">
           {{ periodTitle }}
         </h1>
         <p class="mt-1 text-sm text-[var(--text-muted)]">
-          Appointments, family gatherings, and Malaysian 2027 public holidays at a gentle glance.
+          Appointments, family gatherings, and Malaysian public holidays at a gentle glance.
         </p>
       </div>
 
@@ -225,7 +225,7 @@ const sortedHolidays = computed(() =>
             class="accent-[var(--accent-primary)] h-3.5 w-3.5 cursor-pointer"
             @change="appStore.setShowHolidays(!showHolidays)"
           />
-          <span>Show 2027 MY Holidays</span>
+          <span>Show MY Holidays</span>
         </label>
 
         <DateNavigator
@@ -576,10 +576,10 @@ const sortedHolidays = computed(() =>
       </template>
     </UiDialog>
 
-    <!-- Malaysian 2027 Public Holidays Manager Dialog -->
+    <!-- Malaysian Public Holidays Manager Dialog -->
     <UiDialog
       :open="holidaysDialogOpen"
-      title="Malaysian 2027 Public Holidays"
+      title="Malaysian Public Holidays"
       subtitle="Toggle holidays on/off or add state-specific holidays."
       max-width="lg"
       @close="holidaysDialogOpen = false"

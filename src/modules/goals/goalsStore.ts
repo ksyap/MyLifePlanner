@@ -45,7 +45,7 @@ export const useGoalsStore = defineStore('goals', () => {
     const maxOrder = goals.value.reduce((m, g, idx) => Math.max(m, g.order ?? idx), -1)
     const goal: Goal = {
       id: createId('goal'),
-      year: input.year ?? 2027,
+      year: input.year ?? new Date().getFullYear(),
       title: input.title.trim(),
       description: input.description.trim(),
       valueId: input.valueId || undefined,
@@ -82,14 +82,15 @@ export const useGoalsStore = defineStore('goals', () => {
 
   function updateGoal(
     id: string,
-    patch: Partial<Pick<Goal, 'title' | 'description' | 'valueId' | 'status'>>
+    patch: Partial<Pick<Goal, 'title' | 'description' | 'valueId' | 'status' | 'year'>>
   ) {
     const target = goals.value.find((g) => g.id === id)
     if (!target) return
     if (patch.title !== undefined) target.title = patch.title.trim()
     if (patch.description !== undefined) target.description = patch.description.trim()
-    if (patch.valueId !== undefined) target.valueId = patch.valueId || undefined
+    if ('valueId' in patch) target.valueId = patch.valueId || undefined
     if (patch.status !== undefined) target.status = patch.status
+    if (patch.year !== undefined) target.year = patch.year
   }
 
   function deleteGoal(id: string) {
